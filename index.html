@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="BUT CHITETA MUSIC PLAYER — play music stored on your phone, offline.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="app-icon.png">
+  <title>BUT CHITETA MUSIC PLAYER</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071426;--panel:#10233d;--panel2:#142c4b;--blue:#1677ff;--cyan:#4ac7ff;--muted:#9eb1c9;--white:#f5f8ff}
+    *{box-sizing:border-box} body{margin:0;background:linear-gradient(160deg,#06101f,#0b1c32 55%,#071426);color:var(--white);font:16px system-ui,Arial,sans-serif;min-height:100vh}
+    header{display:flex;align-items:center;gap:12px;padding:16px;position:sticky;top:0;background:#071426ee;backdrop-filter:blur(12px);z-index:2;border-bottom:1px solid #29415e}
+    header img{width:48px;height:48px;object-fit:cover;border-radius:12px;border:1px solid #3c9cff}
+    h1{font-size:16px;line-height:1.15;margin:0;letter-spacing:.4px} header small{color:var(--cyan)}
+    main{max-width:760px;margin:auto;padding:18px 14px 190px}
+    .hero{border:1px solid #24476e;border-radius:22px;padding:20px;background:radial-gradient(circle at 85% 15%,#164d8b,#10233d 55%,#0b1b30);text-align:center}
+    .hero .mark{width:88px;height:88px;border-radius:20px;object-fit:cover;border:2px solid #64caff}
+    .hero h2{margin:12px 0 4px;font-size:22px}.hero p{margin:0;color:#bfd2e8;font-size:13px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+    button,.filebtn{border:0;border-radius:13px;padding:12px 15px;background:var(--blue);color:white;font-weight:650;font-size:14px;cursor:pointer}
+    button.secondary,.filebtn.secondary{background:#203b5c;border:1px solid #365879}
+    input[type=file]{display:none}
+    .section{margin-top:18px;background:#0d2038;border:1px solid #203d5d;border-radius:18px;padding:15px}
+    .section h3{font-size:16px;margin:0 0 12px}
+    .song{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid #203751}
+    .song:last-child{border:0}.song .meta{min-width:0;flex:1}.song strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.song small{color:var(--muted)}
+    .song button{padding:8px 10px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:15px}
+    .player{position:fixed;bottom:0;left:0;right:0;padding:13px 14px calc(13px + env(safe-area-inset-bottom));background:#06101ff2;border-top:1px solid #315071;backdrop-filter:blur(14px);z-index:3}
+    .player-inner{max-width:760px;margin:auto}.now{display:flex;justify-content:space-between;gap:12px;align-items:center}.now strong{font-size:14px}.now small{display:block;color:var(--muted);font-size:12px}
+    input[type=range]{width:100%;accent-color:#42bfff;margin:10px 0}
+    .controls{display:flex;justify-content:center;align-items:center;gap:12px}.controls button{min-width:46px;border-radius:50%;height:44px;padding:0;background:#183b62}.controls .play{background:#1677ff;width:56px;height:56px;font-size:20px}
+    .note{font-size:12px;color:#9eb1c9;line-height:1.5;margin-top:12px}
+    .founder{display:flex;align-items:center;gap:12px}.founder img{width:52px;height:52px;object-fit:cover;border-radius:50%}
+  </style>
+</head>
+<body>
+<header>
+  <img src="app-icon.png" alt="BC music logo">
+  <div><h1>BUT CHITETA<br>MUSIC PLAYER</h1><small>YOUR MUSIC. YOUR WORLD.</small></div>
+</header>
+<main>
+  <section class="hero">
+    <img class="mark" src="but-chiteta-logo.png" alt="BUT CHITETA brand logo">
+    <h2>Your music. Your world.</h2>
+    <p>Play songs saved on your phone — even when you're offline.</p>
+  </section>
+  <div class="actions">
+    <label class="filebtn" for="picker">＋ Add music from phone</label>
+    <input id="picker" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.aac,.flac" multiple>
+    <button class="secondary" id="clearBtn">Clear current list</button>
+  </div>
+  <section class="section">
+    <h3>My music <span id="count" style="color:#70cfff;font-weight:400"></span></h3>
+    <div id="songs"><div class="empty">Choose audio files stored on your phone to start listening.</div></div>
+  </section>
+  <section class="section">
+    <h3>About the founder</h3>
+    <div class="founder"><img src="founder.jpg" alt="Founder portrait"><div><strong>BUT CHITETA</strong><br><small style="color:#9eb1c9">Founder of BUT CHITETA MUSIC PLAYER</small></div></div>
+    <p class="note">Music files are selected from your device and played in this browser. This starter version does not upload your songs.</p>
+  </section>
+</main>
+<div class="player">
+  <div class="player-inner">
+    <div class="now"><div><strong id="trackTitle">No song selected</strong><small id="trackStatus">Add music from your phone</small></div><small id="time">0:00 / 0:00</small></div>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek through song">
+    <div class="controls">
+      <button id="shuffle" title="Shuffle" aria-label="Shuffle">🔀</button>
+      <button id="prev" title="Previous" aria-label="Previous">⏮</button>
+      <button class="play" id="play" title="Play" aria-label="Play">▶</button>
+      <button id="next" title="Next" aria-label="Next">⏭</button>
+      <button id="repeat" title="Repeat" aria-label="Repeat">🔁</button>
+    </div>
+  </div>
+</div>
+<audio id="audio" preload="metadata"></audio>
+<script>
+const picker=document.getElementById('picker'), songsEl=document.getElementById('songs'), audio=document.getElementById('audio');
+const titleEl=document.getElementById('trackTitle'), statusEl=document.getElementById('trackStatus'), timeEl=document.getElementById('time'), seek=document.getElementById('seek');
+let tracks=[], current=-1, urls=[], shuffle=false, repeat=false;
+const fmt=s=>{if(!Number.isFinite(s))return'0:00';let m=Math.floor(s/60),v=Math.floor(s%60);return m+':'+String(v).padStart(2,'0')};
+function render(){document.getElementById('count').textContent=tracks.length?'('+tracks.length+')':'';if(!tracks.length){songsEl.innerHTML='<div class="empty">Choose audio files stored on your phone to start listening.</div>';return}
+ songsEl.innerHTML='';tracks.forEach((t,i)=>{let row=document.createElement('div');row.className='song';let meta=document.createElement('div');meta.className='meta';let strong=document.createElement('strong');strong.textContent=t.name;let small=document.createElement('small');small.textContent=(i===current?'Now playing · ':'Track '+(i+1)+' · ')+ (t.file.type||'Audio file');meta.append(strong,small);let b=document.createElement('button');b.textContent=i===current&& !audio.paused?'Ⅱ':'▶';b.setAttribute('aria-label','Play '+t.name);b.onclick=()=>load(i,true);row.append(meta,b);songsEl.append(row)})}
+function load(i,autoplay){if(i<0||i>=tracks.length)return;current=i;audio.src=tracks[i].url;titleEl.textContent=tracks[i].name;statusEl.textContent='On this device · Offline ready';render();if(autoplay)audio.play().catch(()=>statusEl.textContent='Tap Play to start');}
+picker.addEventListener('change',e=>{for(const f of e.target.files){tracks.push({file:f,name:f.name,url:URL.createObjectURL(f)})}render();if(current<0&&tracks.length)load(0,false);picker.value='';});
+document.getElementById('play').onclick=()=>{if(current<0){if(tracks.length)load(0,true);return}if(audio.paused)audio.play();else audio.pause()};
+document.getElementById('next').onclick=()=>{if(!tracks.length)return;let i=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;load(i,true)};
+document.getElementById('prev').onclick=()=>{if(!tracks.length)return;load((current-1+tracks.length)%tracks.length,true)};
+document.getElementById('shuffle').onclick=()=>{shuffle=!shuffle;document.getElementById('shuffle').style.background=shuffle?'#1677ff':''};
+document.getElementById('repeat').onclick=()=>{repeat=!repeat;audio.loop=repeat;document.getElementById('repeat').style.background=repeat?'#1677ff':''};
+document.getElementById('clearBtn').onclick=()=>{audio.pause();audio.removeAttribute('src');urls.forEach(URL.revokeObjectURL);tracks.forEach(t=>URL.revokeObjectURL(t.url));tracks=[];current=-1;titleEl.textContent='No song selected';statusEl.textContent='Add music from your phone';render()};
+audio.addEventListener('play',()=>{document.getElementById('play').textContent='Ⅱ';statusEl.textContent='Playing from this device'});
+audio.addEventListener('pause',()=>{document.getElementById('play').textContent='▶';if(current>=0)statusEl.textContent='Paused'});
+audio.addEventListener('timeupdate',()=>{seek.value=audio.duration?Math.round(audio.currentTime/audio.duration*1000):0;timeEl.textContent=fmt(audio.currentTime)+' / '+fmt(audio.duration)});
+seek.addEventListener('input',()=>{if(audio.duration)audio.currentTime=(seek.value/1000)*audio.duration});
+audio.addEventListener('ended',()=>{if(!repeat&&tracks.length){let i=shuffle?Math.floor(Math.random()*tracks.length):(current+1)%tracks.length;if(i!==current)load(i,true)}});
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
